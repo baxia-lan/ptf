@@ -1,17 +1,18 @@
-"""
-Packet Test Framework — BUILD.bazel added on claude branch.
+"""ptf-py3 — Python 3 Packet Test Framework, migrated from rules/ptf-py3.mk."""
 
-Migration status: Phase 1 Bazel migration.
-Build type: Python (third-party) — wrapped for use as Bazel dep
-"""
-
-load("@rules_python//python:defs.bzl", "py_library")
+load("//rules/bazel/wheel:wheel.bzl", "sonic_wheel")
 
 package(default_visibility = ["//visibility:public"])
 
-py_library(
-    name = "ptf",
-    srcs = glob(["**/*.py"], exclude = [".git/**", "**/*_test.py"]),
+sonic_wheel(
+    name = "ptf_py3_wheel",
+    distribution = "ptf",
+    version = "0.9.3",
     visibility = ["//visibility:public"],
 )
 
+alias(
+    name = "ptf_py3",
+    actual = ":ptf_py3_wheel",
+    visibility = ["//visibility:public"],
+)
